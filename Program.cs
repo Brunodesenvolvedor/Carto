@@ -14,15 +14,6 @@ Há uma ressalva: procurar texto e contar chaves funciona para um primeiro exerc
 // Preciso desenvolver uma função que recebe o endereço do teclado e valida.
 string caminho = @"C:\Projetos\Finita\Personagem.cs";
 
-using (StreamReader leitor = new StreamReader(caminho))
-{
-    string linha;
-
-    while ((linha = leitor.ReadLine()) != null)
-    {
-        Console.WriteLine(linha);
-    }
-}
 */
 
 // substituir pelo usuário escrever o caminho, depois. é a instância da classe leitora
@@ -43,7 +34,21 @@ StreamReader leitor = new StreamReader(@"C:restante do endereço");
 
 // função que lê linhas
 */
-string[] linhas = File.ReadAllLines("Programa.cs");
+
+// Using garante que o objeto seja descartado ao terminar o bloco, mesmo se ocorrer uma exceção.
+using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs")
+{
+    string linha;
+
+    while ((linha = leitor.ReadLine()) != null)
+    {
+        Console.WriteLine(linha);
+    }
+}
+
+
+// Em C#, a barra invertida é usada para caracteres especiais em strings, por isso, acrescento @
+string[] linhas = File.ReadAllLines(@"C:\Users\marco\source\repos\forca\program.cs");
 
 foreach (string linha in linhas)
 {
