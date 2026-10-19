@@ -1,6 +1,5 @@
 ﻿using System.IO; // Para conseguir usar o caminho de arquivos
 
-
 /*
 1. Ler o arquivo. Você já pode fazer isso com File.ReadAllLines() ou StreamReader.
 2. Identificar os métodos. Inicialmente, você pode procurar declarações como void Atacar() e reconhecer onde o método começa e termina pelas chaves {}.
@@ -32,10 +31,14 @@ new StreamReader(@"C:\restante do endereço")
 O new cria o objeto, e o texto entre parênteses é passado ao construtor como argumento.
 StreamReader leitor = new StreamReader(@"C:restante do endereço");
 
-// função que lê linhas
 */
 
-// Using garante que o objeto seja descartado ao terminar o bloco, mesmo se ocorrer uma exceção.
+/* Using garante que o objeto seja descartado ao terminar o bloco, mesmo se ocorrer uma exceção.
+ Ele lê uma linha de cada vez, sem sobrecarregar a memória.
+ Aqui instancio um objeto (leitor) da classe StreamReader. 
+ O objeto le o arquivo para o qual aponta, a despeito do código entre as chaves
+ As chaves dizem o que ele deve fazer com a informação que lê
+ */
 using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs")
 {
     string linha;
@@ -45,13 +48,3 @@ using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forc
         Console.WriteLine(linha);
     }
 }
-
-
-// Em C#, a barra invertida é usada para caracteres especiais em strings, por isso, acrescento @
-string[] linhas = File.ReadAllLines(@"C:\Users\marco\source\repos\forca\program.cs");
-
-foreach (string linha in linhas)
-{
-    Console.WriteLine(linha);
-}
-
