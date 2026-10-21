@@ -39,7 +39,7 @@ StreamReader leitor = new StreamReader(@"C:restante do endereço");
  O objeto le o arquivo para o qual aponta, a despeito do código entre as chaves
  As chaves dizem o que ele deve fazer com a informação que lê
  */
-using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs")
+using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs"))
 {
     string linha;
 
