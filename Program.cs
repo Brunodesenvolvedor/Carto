@@ -1,4 +1,5 @@
-﻿using System.IO; // Para conseguir usar o caminho de arquivos
+﻿using Papiro;
+using System.IO; // Para conseguir usar o caminho de arquivos
 
 /*
 1. Ler o arquivo. Você já pode fazer isso com File.ReadAllLines() ou StreamReader.
@@ -39,56 +40,11 @@ StreamReader leitor = new StreamReader(@"C:restante do endereço");
  O objeto le o arquivo para o qual aponta, a despeito do código entre as chaves
  As chaves dizem o que ele deve fazer com a informação que lê
  */
-using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs"))
-{
-    string linha;
 
-    while ((linha = leitor.ReadLine()) != null)
+// É static porque filtros não vai armazenar dados.
+
+    using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs"))
     {
-        // aqui vou colocar os métodos de leitura e filtro
-        // se não for nulo, método recebe linha
-        Console.WriteLine(linha);
+        string linha;
+        Filtros.ChamaMetodos(leitor);
     }
-}
-
-// 1. Colocar uma condição if (linha.Contains("()")).
-// 2.Dentro desse if, colocar a ação que deseja executar quando os caracteres forem encontrados.
-
-class Filtros
-{
-    /*
-     • Contains("()"): Use se apenas quer saber se a linha atual que foi lida contém esses caracteres. Ele retorna verdadeiro (true) ou falso (false).
-• IndexOf("()"): Use se além de saber se existe, também precisa saber a posição exata (o índice) onde esses caracteres começam na linha. Se não encontrar, ele retorna -1.
-     */
-
-    void IdentificaClasse(string linha)
-    {
-        // StrimgComparison ignora a diferença entre maiúsculas e minúsculas
-        if (linha.Contains("class", StringComparison.OrdinalIgnoreCase))
-        {
-            // aí preciso identificar a palavra que vem depois e imprimi-la
-            // Posso penar num molde de apresentação do tipo "Classe:, variáveis etc" 
-        }
-    }
-
-    void IdentificaMetodo(string linha)
-    {
-        if (linha.Contains("class"))
-        {
-            // aí preciso identificar a palavra que vem depois (até a segunda aspa) e imprimi-la
-        }
-    }
-
-    // só está a estrutura, não está pronto
-    int ContaLinhas(string linha)
-    {
-        int quantasLinhas = 0;
-
-        while ((linha = leitor.ReadLine()) != null)
-        {
-            quantasLinhas++;
-        }
-        return quantasLinhas;
-    }
-
-}
