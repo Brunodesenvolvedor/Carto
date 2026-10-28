@@ -1,6 +1,10 @@
-﻿using System;
+﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 
 namespace Papiro
 {
@@ -10,71 +14,61 @@ namespace Papiro
         • Contains("()"): Use se apenas quer saber se a linha atual que foi lida contém esses caracteres. Ele retorna verdadeiro (true) ou falso (false).
         • IndexOf("()"): Use se além de saber se existe, também precisa saber a posição exata (o índice) onde esses caracteres começam na linha. Se não encontrar, ele retorna -1.
         */
-        public static void ChamaMetodos(StreamReader objetoStream)
+        public static void ChamaMetodos(string codigo)
         {
-            // aí esse método chama os métodos private 
-            IdentificaClasse(objetoStream);
+            IdentificaClasse(codigo);
         }
 
-        // Método recebe um objeto StreamReader, converte para String e trata
-        private static void IdentificaClasse(StreamReader leitordeClasse)
+        private static void IdentificaClasse(string codigo)
         {
-            string linhaTexto;
-            // Precisei converter StreamReader para String para usar o método Contains.
-            while ((linhaTexto = leitordeClasse.ReadLine()) != null)
+            SyntaxTree arvore = CSharpSyntaxTree.ParseText(codigo);
+
+            SyntaxNode raiz = arvore.GetRoot();
+
+            var classes = raiz.DescendantNodes()
+                              .OfType<ClassDeclarationSyntax>();
+
+            foreach (var classe in classes)
             {
-                // StrimgComparison faz o Contains ignorar a diferença entre maiúsculas e minúsculas
-                if (linhaTexto != null && linhaTexto.Contains("class ", StringComparison.OrdinalIgnoreCase))
-                {
-                    // precisa identificar se  antes há palavra para modificadores do tipo public, private, protected, internal, protected internal, private protected
-                    // aí preciso identificar a palavra que vem depois e imprimi-la
-                    // Posso penar num molde de apresentação do tipo "Classe:, variáveis etc" 
-
-
-                    // Acha onde começa a palavra class + 1 espaço (e entende o espaço como parte do que procura) na string linhaTexto. Se não achar, devolve um índice -1.
-                    int indexClass = linhaTexto.IndexOf("class ", StringComparison.OrdinalIgnoreCase);
-
-                    // Se não devolver o índice de -1 (quando não encontrada a palavra class + 1 espaço)
-                    if (indexClass != -1)
-                    {
-                        // recebe a posição da palavra seguinte à class + 1 espaço
-                        int indexInicioNome = indexClass + 6;
-
-                        // Pega o texto a partir do índice 0 (início da linha) até à posição onde começa a palavra class
-                        string antesdaClasse = linhaTexto.Substring(0, indexClass);
-
-                        // Substring isola o restante de uma string a partir de uma dada posição
-                        string depoisdaClasse = linhaTexto.Substring(indexInicioNome);
-                        Console.WriteLine(antesdaClasse + " Classe: " + depoisdaClasse);
-                    }
-                }
+                Console.WriteLine("Classe: " + classe.Identifier.Text);
             }
         }
 
-       private static void IdentificaMetodo(StreamReader leitordeMetodo)
+        private static void IdentificaMetodo(StreamReader leitordeMetodo)
         {
             string linhaTexto = leitordeMetodo.ReadLine();
 
-            // preciso pensar na condição em que o método vem com um parâmetro (parâmetro)
-            if (linhaTexto.Contains("()"))
+            if (linhaTexto != null && linhaTexto.Contains("()", StringComparison.OrdinalIgnoreCase))
             {
-                // aí preciso identificar a palavra que vem depois (até a segunda aspa) e imprimi-la
+                // recebe a posição de ()
+                int indexClass = linhaTexto.IndexOf("()", StringComparison.OrdinalIgnoreCase);
             }
         }
-
-        /*
-        só está a estrutura, não está pronto. Não funciona ainda
-        private int ContaLinhas(StreamReader linhasContadas)
-        {
-            int quantasLinhas = 0;
-
-            while ((quantasLinhas = linhasContadas.ReadLine()) != null)
-            {
-                quantasLinhas++;
-            }
-            return quantasLinhas;
-        }
-        */
-
     }
 }
+
+/*
+ * O que esse código novo faz?
+Vamos entender cada parte, pois esses conceitos serão importantes para o desenvolvimento do Papiro.
+
+CSharpSyntaxTree.ParseText(codigo)
+
+Recebe o texto do arquivo e pede ao Roslyn que construa uma árvore sintática.
+
+arvore.GetRoot()
+
+Obtém o nó raiz da árvore. É o ponto a partir do qual podemos percorrer a estrutura analisada.
+
+raiz.DescendantNodes()
+
+Percorre os nós que estão abaixo da raiz, incluindo os que estão em níveis mais profundos.
+
+OfType<ClassDeclarationSyntax>()
+
+Seleciona apenas os nós que representam declarações de classes C#.
+
+Essa é a grande diferença em relação ao seu filtro anterior: você não precisa mais procurar a palavra class. O Roslyn já identificou quais elementos são declarações de classes.
+
+classe.Identifier.Text
+
+Obtém o nome da classe encontrada./*

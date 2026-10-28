@@ -1,6 +1,4 @@
-﻿using Papiro;
-using System.IO; // Para conseguir usar o caminho de arquivos
-
+﻿
 /*
 1. Ler o arquivo. Você já pode fazer isso com File.ReadAllLines() ou StreamReader.
 2. Identificar os métodos. Inicialmente, você pode procurar declarações como void Atacar() e reconhecer onde o método começa e termina pelas chaves {}.
@@ -43,8 +41,9 @@ StreamReader leitor = new StreamReader(@"C:restante do endereço");
 
 // É static porque filtros não vai armazenar dados.
 
-    using (StreamReader leitor = new StreamReader(@"C:\Users\marco\source\repos\forca\program.cs"))
-    {
-        string linha;
-        Filtros.ChamaMetodos(leitor);
-    }
+using Papiro;
+using System.IO; // para usar caminhos de arquivos
+
+string codigo = File.ReadAllText(@"C:\Users\marco\source\repos\forca\program.cs");
+
+Filtros.ChamaMetodos(codigo);
