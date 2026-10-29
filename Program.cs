@@ -20,4 +20,4 @@ using System.IO; // para usar caminhos de arquivos
 
 string codigo = File.ReadAllText(@"C:\Users\marco\source\repos\forca\program.cs");
 
-Filtros.ChamaMetodos(codigo);
+Filtros.AplicaFiltros(codigo);
