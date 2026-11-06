@@ -19,14 +19,13 @@ namespace Papiro
             // Recebe o texto do arquivo e pede ao Roslyn que construa uma árvore sintática.
             SyntaxTree arvore = CSharpSyntaxTree.ParseText(codigo);
 
-            // Pega o nó raiz da árvore (o arquivo como um todo) e joga numa variável
-            SyntaxNode raiz = arvore.GetRoot();
+            // Retorna um tipo específico chamado CompilationUnitSyntax. Este tipo representa explicitamente a totalidade de um ficheiro de código-fonte C#.
+            CompilationUnitSyntax raiz = arvore.GetCompilationUnitRoot();
 
             IdentificaClasse(raiz);
-            IdentificaMetodos(raiz);
         }
 
-        private static void IdentificaClasse(SyntaxNode raiz)
+        private static void IdentificaClasse(CompilationUnitSyntax raiz)
         {
             // Percorre os nós que estão abaixo da raiz (pela hierarquia da árvore sintática) e devolve uma lista (bagunçada) contendo absolutamente todos os nós do arquivo (comandos if, declarações de variáveis, nomes de métodos, chaves, etc.).
             var classes = raiz.DescendantNodes()
@@ -35,16 +34,32 @@ namespace Papiro
             foreach (var classe in classes)
             {
                 //  Método LINQ que analisa cada nó encontrado e verifica se é uma declaração de classe. Se for, ele atribui o nó à variável (local) classe e imprime.
-                Console.WriteLine("Classe: " + classe.Identifier.Text);
+                Console.WriteLine($"\n[Classe]: {classe.Identifier.Text}");
+
+                IdentificaPropriedades(classe);
+                IdentificaMetodos(classe);
+
+                // POSTERIOR: chamar aqui todos os métodos que analisam as partes internas da classe, para que a análise seja dentro da propria classe que se está analisando
             }
         }
-        private static void IdentificaMetodos(SyntaxNode raiz)
+
+        private static void IdentificaPropriedades(ClassDeclarationSyntax classe)
         {
-            // Reutiliza a raiz, mudando apenas o filtro
-            var metodos = raiz.DescendantNodes().OfType<MethodDeclarationSyntax>();
+            // Pega apenas as propriedades declaradas diretamente dentro desta classe
+            var propriedades = classe.Members.OfType<PropertyDeclarationSyntax>();
+
+            foreach (var prop in propriedades)
+            {
+                Console.WriteLine($"  -> Propriedade: {prop.Type} {prop.Identifier.Text}");
+            }
+        }
+        private static void IdentificaMetodos(ClassDeclarationSyntax classe)
+        {
+            var metodos = classe.Members.OfType<MethodDeclarationSyntax>();
+
             foreach (var metodo in metodos)
             {
-                Console.WriteLine("Método: " + metodo.Identifier.Text);
+                Console.WriteLine($"  -> Método: {metodo.ReturnType} {metodo.Identifier.Text}()");
             }
         }
     }
