@@ -6,6 +6,9 @@ using System.Collections.Generic;
 using System.Text;
 using System.Linq;
 
+// falta um identificador de parâmetros do método
+// se eu tiver uma classe dentro de outra, o programa pega? um método dentro do metodo
+
 namespace Papiro
 {
     static class Filtros
@@ -59,7 +62,31 @@ namespace Papiro
 
             foreach (var metodo in metodos)
             {
-                Console.WriteLine($"  -> Método: {metodo.ReturnType} {metodo.Identifier.Text}()");
+                // Assim ele não imprime parênteses vazios
+                Console.WriteLine($"  -> Método: {metodo.ReturnType} {metodo.Identifier.Text}{metodo.ParameterList}");
+
+                IdentificaParametros(metodo);
+            }
+        }
+
+        private static void IdentificaParametros(MethodDeclarationSyntax metodo)
+        {
+            // Pega a lista de parâmetros do método
+            var parametros = metodo.ParameterList.Parameters;
+
+            if (parametros.Count > 0)
+            {
+                Console.Write("     └─ Parâmetros: ");
+
+                // Formata o parâmetro num formato legível
+                var listaDeParametros = parametros.Select(p => $"{p.Type} {p.Identifier.Text}");
+
+                // Une os parâmetros separados por vírgula
+                Console.WriteLine(string.Join(", ", listaDeParametros));
+            }
+            else
+            {
+                Console.WriteLine("     └─ Parâmetros: Nenhum");
             }
         }
     }

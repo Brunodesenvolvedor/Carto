@@ -18,6 +18,6 @@ string caminho = @"C:\Projetos\Finita\Personagem.cs";
 using Papiro;
 using System.IO; // para usar caminhos de arquivos
 
-string codigo = File.ReadAllText(@"C:\Users\marco\source\repos\forca\program.cs");
+string codigo = File.ReadAllText(@"D:\using System.txt");
 
 Filtros.AplicaFiltros(codigo);
