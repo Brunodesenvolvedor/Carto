@@ -20,10 +20,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Filtro de segurança que redireciona pedidos sem criptografia (HTTP) para uma conexão critptografada (HTTPS)
+// Filtro de segurança. Redireciona pedidos sem criptografia (HTTP) para uma conexão critptografada (HTTPS)
 app.UseHttpsRedirection();
 
-// Endpoint que recebe o arquivo .cs
+// Endpoint: recebe o arquivo .cs
 app.MapPost("/api/mapa", async (IFormFile arquivo) =>
 {
     // 1. Verifica se algum arquivo foi enviado
@@ -35,22 +35,17 @@ app.MapPost("/api/mapa", async (IFormFile arquivo) =>
     string codigoCSharp = await leitor.ReadToEndAsync();
 
     // 3. Chama a sua classe Filtros (ajuste o nome do método conforme o seu código)
-    // Exemplo: var mapa = Filtros.GerarMapa(codigoCSharp);
+    var mapa = Filtros.AplicaFiltros(codigoCSharp);
 
     // 4. Devolve o resultado pronto em JSON (Status 200 OK)
     return Results.Ok(new
     {
         NomeArquivo = arquivo.FileName,
         TamanhoBytes = arquivo.Length,
-        Mensagem = "Arquivo recebido com sucesso! Pronto para passar nos Filtros."
-        // Resultado = mapa 
+        Mensagem = "Arquivo recebido com sucesso!",
+        Resultado = mapa
     });
 })
 .DisableAntiforgery(); // Necessário no .NET moderno para aceitar upload de arquivos facilmente
 
 app.Run();
-
-// Programa começa aqui
-string codigo = File.ReadAllText(@"D:\using System.txt");
-
-Filtros.AplicaFiltros(codigo);
