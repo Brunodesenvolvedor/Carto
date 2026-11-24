@@ -1,12 +1,10 @@
 ﻿using Carto.Core;
 using System.IO; // para usar caminhos de arquivos
 
-// Começo da API
-
 // Construtor da aplicação web
 var builder = WebApplication.CreateBuilder(args);
 
-// Suporte para testar a API no navegador (OpenAPI/Swagger)
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -26,18 +24,15 @@ app.UseHttpsRedirection();
 // Endpoint: recebe o arquivo .cs
 app.MapPost("/api/mapa", async (IFormFile arquivo) =>
 {
-    // 1. Verifica se algum arquivo foi enviado
     if (arquivo == null || arquivo.Length == 0)
         return Results.BadRequest("Por favor, envie um arquivo .cs válido.");
 
-    // 2. Lê o conteúdo de texto do arquivo enviado na memória
     using var leitor = new StreamReader(arquivo.OpenReadStream());
     string codigoCSharp = await leitor.ReadToEndAsync();
 
-    // 3. Chama a sua classe Filtros (ajuste o nome do método conforme o seu código)
     var mapa = Filtros.AplicaFiltros(codigoCSharp);
 
-    // 4. Devolve o resultado pronto em JSON (Status 200 OK)
+    // Devolve o resultado pronto em JSON (Status 200 OK)
     return Results.Ok(new
     {
         NomeArquivo = arquivo.FileName,
@@ -46,6 +41,6 @@ app.MapPost("/api/mapa", async (IFormFile arquivo) =>
         Resultado = mapa
     });
 })
-.DisableAntiforgery(); // Necessário no .NET moderno para aceitar upload de arquivos facilmente
+.DisableAntiforgery(); // Necessário para aceitar upload de arquivos
 
 app.Run();
