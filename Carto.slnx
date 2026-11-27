@@ -1,7 +1,5 @@
 <Solution>
-  <Folder Name="/Itens de Solução/">
-    <File Path="GeradorMermaid.cs" />
-  </Folder>
+  <Folder Name="/Itens de Solução/" />
   <Project Path="../Carto.Core/Carto.Core.csproj" Id="205f17e9-4b23-46f3-9086-ae6f7bbd8f74" />
   <Project Path="Carto.API.csproj" />
 </Solution>
