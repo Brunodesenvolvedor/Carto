@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "Papiro": {
+    "Carto": {
       "commandName": "Project",
       "launchBrowser": true,
       "launchUrl": "swagger",

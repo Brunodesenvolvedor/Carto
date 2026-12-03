@@ -1,27 +1,45 @@
-﻿using System.Text;
+﻿using Carto.Core.Modelo;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
-// É uma sintaxe que produz diagramas
-public class GeradorMermaid
+namespace Carto.Core
 {
-    public string GerarDiagramaClasses(string nomeClasse, List<string> metodos)
+    // Renderizador: transforma o MODELO (dados) em texto no formato Mermaid.
+    public static class GeradorMermaid
     {
-        // Cria um objeto especializado em montar textos grandes ou que mudam muito de forma rápida e sem gastar muita memória (substitui o string, no caso)
-        var sb = new StringBuilder();
-
-        // Define que será um diagrama de classes
-        sb.AppendLine("classDiagram");
-
-        // Abre o bloco da classe
-        sb.AppendLine($"    class {nomeClasse} {{");
-
-        // Adiciona cada método dentro da caixa da classe
-        foreach (var metodo in metodos)
+        public static string Gerar(List<ClasseInfo> classes)
         {
-            sb.AppendLine($"        +{metodo}()");
+            // Cria um objeto especializado em montar textos grandes ou que mudam muito, de forma rápida e sem gastar muita memória.
+            var sb = new StringBuilder();
+
+            // Define o diagrama de classes
+            sb.AppendLine("classDiagram");
+
+            foreach (var classe in classes)
+            {
+                // Abre o bloco da classe
+                sb.AppendLine($"    class {classe.Nome} {{");
+
+                foreach (var prop in classe.Propriedades)
+                {
+                    sb.AppendLine($"        +{prop.Tipo} {prop.Nome}");
+                }
+
+                foreach (var metodo in classe.Metodos)
+                {
+                    // Formato do diagrama de classes Mermaid: +NomeMetodo(parametros) TipoRetorno
+                    sb.AppendLine($"        +{metodo.Nome}({FormataParametros(metodo.Parametros)}) {metodo.TipoRetorno}");
+                }
+                sb.AppendLine("    }");
+            }
+            return sb.ToString();
         }
 
-        sb.AppendLine("    }");
-
-        return sb.ToString();
+        private static string FormataParametros(List<ParametroInfo> parametros)
+        {
+            // Une os parâmetros separados por vírgula, no formato "Tipo nome"
+            return string.Join(", ", parametros.Select(p => $"{p.Tipo} {p.Nome}"));
+        }
     }
 }

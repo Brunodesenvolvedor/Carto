@@ -52,7 +52,9 @@ app.MapPost("/api/mapa", async (IFormFile arquivo) =>
     using var leitor = new StreamReader(arquivo.OpenReadStream());
     string codigoCSharp = await leitor.ReadToEndAsync();
 
-    var mapa = Filtros.AplicaFiltros(codigoCSharp);
+    // Maestro: a extração devolve os dados; o gerador transforma os dados em Mermaid.
+    var modelo = Filtros.Extrair(codigoCSharp);
+    var mapa = GeradorMermaid.Gerar(modelo);
 
     // Retorna em JSON (200 OK)
     return Results.Ok(new
