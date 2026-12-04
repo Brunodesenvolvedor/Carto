@@ -4,19 +4,17 @@ using System.Runtime.CompilerServices; // para usar caminhos de arquivos
 
 Console.WriteLine("Bem vindo ao Carto - Versão CMD\nDigite o endereço do arquivo por analisar");
 
-public class validaEnderecoLocal
+string endereco = Console.ReadLine();
+
+bool extensaoValida = ValidaExtensao.ValidarExtensao(endereco);
+
+
+public class ValidaEnderecoLocal
 {
-    // Caracteres inválidos (Path.GetInvalidPathChars
     /*
 
-    
-1. Verificações essenciais (Sintaxe e Segurança)
+    dividir a função em valida endereço local e valida arquivo C#, extensão
 
-Antes de acessar o disco rígido — o que é uma operação mais lenta —, verifique se o texto faz sentido:
-• Texto vazio ou nulo (string.IsNullOrWhiteSpace): Garante que o usuário não enviou apenas espaços em branco ou deixou o campo vazio.
-• Caracteres inválidos (Path.GetInvalidPathChars): Verifica se o texto contém símbolos proibidos pelo sistema operacional (como <, >, |, " no Windows).
-• Tamanho máximo e formato válido: Tentar resolver o caminho completo com Path.GetFullPath() dentro de um bloco try-catch pega automaticamente caminhos malformados, longos demais ou com sintaxe quebrada.
-• Caminho absoluto vs. relativo (Path.IsPathRooted): Decide se você aceita apenas caminhos completos (ex: C:\pasta\arquivo.txt) ou se permite caminhos relativos (ex: .\arquivo.txt).
 
 2. Verificações no sistema de arquivos (Disco)
 
@@ -29,41 +27,81 @@ Depois de garantir que o texto é um caminho válido, você confirma se ele apon
 • Extensão permitida: Exatamente o que você já fez com Path.GetExtension(). Para deixar a função reutilizável em vários projetos, você pode passar a extensão desejada como parâmetro.
 • Permissão de leitura/escrita: Tentar abrir o arquivo rapidamente ou verificar atributos (FileAttributes.ReadOnly) caso seu sistema precise alterar o arquivo depois.
 
+    ordem:
+    ChamaValidadores()
+    EnderecoEstaVazio()
+
     */
 
-    public void chamaValidador(string endereco)
-    {
-        string entrada = Console.ReadLine();
-    }
 
-    private bool enderecoVazio(string endereco)
+
+
+    public void ValidarEndereco(string endereco)
     {
-        // insere a validação do arquivo C#, se está vazio ou não
-        if (string.IsNullOrWhiteSpace(endereco))
+        Console.WriteLine("Digite o endereço do arquivo a ser analisado\nNota: esse caminho precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
+        string entrada = Console.ReadLine();
+
+
+        bool naoVazio = EnderecoNaoVazio(entrada);
+
+        if (naoVazio = true)
+        {
+
+        }
+        else
         {
             Console.WriteLine("Endereço vazio. Envie um endereço válido.");
-            return false;
         }
 
+        bool absoluto = EnderecoAbsoluto(entrada);
+
+        if (absoluto = true)
+        {
+
+        }
         else
-        { 
+        {
+            Console.WriteLine("O endereço precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
+        }
+    }
+
+    private bool EnderecoNaoVazio(string endereco)
+    {
+        if (string.IsNullOrWhiteSpace(endereco))
+        {
+            return false;
+        }
+        else
+        {
             return true;
         }
     }
-    private bool extensaoCorreta(string endereco)
-    {
-        // Pega a extensão do arquivo usando a classe Path (da biblioteca System.IO)
-        string extensao = Path.GetExtension(endereco);
 
-        if (string.Equals(extensao, ".cs",
-                    StringComparison.OrdinalIgnoreCase))
-        {
-                return true;
-        }
-        else
-        {
-            Console.WriteLine("Formato inválido. Por favor, envie apenas arquivos .cs.");
-            return false;
-        }
+    private bool CaracteresValidos(string endereco)
+    {
+        // Separa o endereço em dois: o caminho da pasta e o nome do arquivo, pois o GetInvalidPathChars não pega * e ? mesmo eles sendo proibidos em nomes de pastas e arquivos. 
+        string pasta = Path.GetDirectoryName(endereco);
+        string arquivo = Path.GetFileName(endereco);
+
+        // GetInvalid... retorna um array de char com os caracteres inválidos para pastas/caminhos
+        char[] invalidosPasta = Path.GetInvalidPathChars();
+
+        // GetInvalidFile... retorna um array de char com os caracteres inválidos para nomes de arquivos
+        char[] invalidosArquivo = Path.GetInvalidFileNameChars();
+
+        // lambda: um foreach que percorre os caracteres (c, um char) de 'pasta' e verifica se ele estão em 'invalidosPasta'
+        bool pastaInvalida = pasta.Any(c => invalidosPasta.Contains(c));
+
+        // lambda: percorre os caracteres (c, um char) de 'arquivo' e verifica se eles estão em 'invalidosArquivo'
+        bool arquivoInvalido = arquivo.Any(c => invalidosArquivo.Contains(c));
+
+        // Retorna true se pelo menos um dos dois (pasta ou arquivo) tiver caractere inválido
+        return pastaInvalida || arquivoInvalido;
+    }
+
+        private bool EnderecoAbsoluto(string endereco)
+    {
+        // IsPathRooted retorna true se for absoluto (ex: "C:\Pasta\arquivo.txt")
+        return Path.IsPathRooted(endereco);
     }
 }
