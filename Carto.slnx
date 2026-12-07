@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Itens de Solução/" />
+  <Folder Name="/Itens de Solução/">
+    <File Path="Readme.md" />
+  </Folder>
   <Project Path="Carto.Core/Carto.Core.csproj" />
   <Project Path="Carto.API/Carto.API.csproj" />
   <Project Path="Carto.CMD/Carto.CMD.csproj" />

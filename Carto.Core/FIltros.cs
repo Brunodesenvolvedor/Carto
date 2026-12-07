@@ -8,10 +8,6 @@ namespace Carto.Core
 {
     public static class Filtros
     {
-        /*
-        • Contains("()"): Use se apenas quer saber se a linha atual que foi lida contém esses caracteres. Ele retorna verdadeiro (true) ou falso (false).
-        • IndexOf("()"): Use se além de saber se existe, também precisa saber a posição exata (o índice) onde esses caracteres começam na linha. Se não encontrar, ele retorna -1.
-        */
         public static List<ClasseInfo> Extrair(string codigo)
         {
             // Recebe o texto do arquivo e pede ao Roslyn que construa uma árvore sintática.
