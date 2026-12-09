@@ -12,7 +12,8 @@ Console.WriteLine("Digite o endereço do arquivo a ser analisado\nNota: esse cam
 
 bool extensaoValida = ValidaExtensao.EhArquivoCSharp(endereco);
 
-bool enderecoValido = ValidaEnderecoLocal.ValidarEndereco(endereco);
+// À esquerda: dhamo a classe (ValidaEn...) para criar uma variável enum do tipo Statusvalidação (resultado). À direita: chamo o método para gerar o valor da variável.
+ValidaEnderecoLocal.StatusValidacao resultado = ValidaEnderecoLocal.ValidarEndereco(endereco);
 
 /* if (enderecoValido == false) Console.WriteLine("Endereço vazio. Envie um endereço válido.");
 algo assim, ou um while

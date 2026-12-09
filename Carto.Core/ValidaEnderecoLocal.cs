@@ -8,25 +8,32 @@ namespace Carto.Core
 {
     public static class ValidaEnderecoLocal
     {
-        public static bool ValidarEndereco(string endereco)
+        public enum StatusValidacao
+        {
+            EnderecoVazio,
+            EnderecoNaoAbsoluto,
+            Valido
+        }
+
+        // Método retorna um StatusValidação
+        public static StatusValidacao ValidarEndereco(string endereco)
         {
             bool naoVazio = EnderecoNaoVazio(endereco);
 
             if (naoVazio == false)
             {
-                return false;
-                Console.WriteLine("O endereço precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
+                return StatusValidacao.EnderecoVazio;
             }
             else
             {
                 bool absoluto = EnderecoAbsoluto(endereco);
                 if (absoluto == true)
                 {
-                    return true;
+                    return StatusValidacao.Valido;
                 }
                 else
                 {
-                    return false;
+                    return StatusValidacao.EnderecoNaoAbsoluto;
                 }
             }
         }
