@@ -2,33 +2,47 @@
 using System.IO;
 using System.Runtime.CompilerServices; // para usar caminhos de arquivos
 
+// parei aqui, fiz a validação do endereço e da extensão. Agora preciso chamar as funções do programa
+
 Console.WriteLine("Bem vindo ao Carto - Versão CMD\n");
 
-bool extensaoValida = false;
+bool caminhoValido = false;
+
 string endereco;
 
-while (extensaoValida == false)
-{ 
+// Valida primeiro o caminho, depois o arquivo
+
+while(!caminhoValido)
+{
     Console.WriteLine("Digite o endereço do arquivo a ser analisado\nNota: esse caminho precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
 
     endereco = Console.ReadLine();
 
-    extensaoValida = ValidaExtensao.EhArquivoCSharp(endereco);
+    // À esquerda: chamo a classe (ValidaEn...) para criar uma variável enum do tipo Statusvalidação (resultado). À direita: chamo o método para gerar o valor da variável.
+    ValidaEnderecoLocal.StatusValidacao resultado = ValidaEnderecoLocal.ValidarEndereco(endereco);
+
+    // Pega o enum e dá uma mensagem equivalente ao erro
+    switch (resultado)
+    {
+        case ValidaEnderecoLocal.StatusValidacao.EnderecoVazio:
+            Console.WriteLine("Erro: O endereço não pode ficar em branco. Tente novamente.\n");
+            break;
+
+        case ValidaEnderecoLocal.StatusValidacao.EnderecoNaoAbsoluto:
+            Console.WriteLine("Erro: O caminho informado não é absoluto (ex: C:\\pasta\\arquivo.cs).\n");
+            break;
+
+        // Caso seja válido, segue-se o if
+        case ValidaEnderecoLocal.StatusValidacao.Valido:
+
+            if (ValidaExtensao.EhArquivoCSharp(endereco))
+            {
+                caminhoValido = true;
+            }
+            else
+            {
+                Console.WriteLine("Erro: O arquivo precisa ter a extensão .cs. Tente novamente.\n");
+            }
+            break;
+    }
 }
-
-
-
-// À esquerda: dhamo a classe (ValidaEn...) para criar uma variável enum do tipo Statusvalidação (resultado). À direita: chamo o método para gerar o valor da variável.
-ValidaEnderecoLocal.StatusValidacao resultado = ValidaEnderecoLocal.ValidarEndereco(endereco);
-
-/* if (enderecoValido == false) Console.WriteLine("Endereço vazio. Envie um endereço válido.");
-algo assim, ou um while
-  
-
-    ordem:
-    ChamaValidadores()
-    EnderecoEstaVazio()
-
-    */
-
-   
