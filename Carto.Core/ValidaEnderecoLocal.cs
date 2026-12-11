@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Text;
 
-// agora preciso aprender a usar enum para diferenciar os tipos de erros, com isso, posso resolver a questão do método que faz a validação não emitir mensagens de erro.
-
 namespace Carto.Core
 {
     public static class ValidaEnderecoLocal
