@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Carto.Core
 {
-    public static class Filtros
+    public static class FiltrosRoslyn
     {
         public static List<ClasseInfo> Extrair(string codigo)
         {

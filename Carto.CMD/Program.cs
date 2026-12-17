@@ -3,21 +3,19 @@ using Carto.Core.Modelo;
 using System.IO;
 using System.Runtime.CompilerServices; // para usar caminhos de arquivos
 
-// parei aqui, fiz a validação do endereço e da extensão. Agora preciso chamar as funções do programa
-
 Console.WriteLine("Bem vindo ao Carto - Versão CMD\n");
 
 bool caminhoValido = false;
 
 string endereco = string.Empty;
 
-// Valida primeiro o caminho, depois o arquivo
+// Valida o caminho, depois o arquivo
 
 while(!caminhoValido)
 {
     Console.WriteLine("Digite o endereço do arquivo a ser analisado\nNota: esse caminho precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
 
-    endereco = Console.ReadLine() ?? string.Empty;
+    endereco = Console.ReadLine();
 
     // À esquerda: chamo a classe (ValidaEn...) para criar uma variável enum do tipo Statusvalidação (resultado). À direita: chamo o método para gerar o valor da variável.
     ValidaEnderecoLocal.StatusValidacao resultado = ValidaEnderecoLocal.ValidarEndereco(endereco);
@@ -48,16 +46,14 @@ while(!caminhoValido)
     }
 }
 
-
-// tenho que passar o arquivo c#
-
 // Abre o arquivo e lê todo o código C# como uma string
 string codigoFonte = File.ReadAllText(endereco);
 
-// Passa o texto do código para Filtros
-List<ClasseInfo> classesEncontradas = Filtros.Extrair(codigoFonte);
 
+// Passa o texto do código para o Roslyn
+List<ClasseInfo> classesEncontradas = FiltrosRoslyn.Extrair(codigoFonte);
 
-// List<ClasseInfo> classesEncontradas = Filtros.Extrair(endereco);
+// Passa os filtros do Roslyn para o Mermaid
+string diagramaMermaid = GeradorMermaid.Gerar(classesEncontradas);
 
-// mermaid em seguida
+Console.WriteLine(diagramaMermaid);
