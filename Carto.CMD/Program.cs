@@ -15,7 +15,9 @@ while(!caminhoValido)
 {
     Console.WriteLine("Digite o endereço do arquivo a ser analisado\nNota: esse caminho precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
 
-    endereco = Console.ReadLine();
+    // endereco = Console.ReadLine();
+
+    endereco = @"C:\Users\marco\source\repos\Forca\Program.cs";
 
     // À esquerda: chamo a classe (ValidaEn...) para criar uma variável enum do tipo Statusvalidação (resultado). À direita: chamo o método para gerar o valor da variável.
     ValidaEnderecoLocal.StatusValidacao resultado = ValidaEnderecoLocal.ValidarEndereco(endereco);
